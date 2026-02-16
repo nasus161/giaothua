@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Giao thừa 💖</title>
+
+<style>
+    body {
+        text-align: center;
+        font-family: Arial, sans-serif;
+        background-color: #ffe6f0;
+        margin-top: 100px;
+        overflow: hidden;
+    }
+
+    h1 {
+        font-size: 40px;
+        color: #ff4d88;
+    }
+
+    #message {
+        font-size: 22px;
+        color: #cc0066;
+        margin-top: 20px;
+        height: 30px;
+    }
+
+    .buttons {
+        margin-top: 30px;
+    }
+
+    button {
+        font-size: 20px;
+        padding: 10px 25px;
+        margin: 10px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    #yesBtn {
+        background-color: #ff3399;
+        color: white;
+    }
+
+    #noBtn {
+        background-color: #cccccc;
+    }
+</style>
+</head>
+<body>
+
+<h1>Đón giao thừa cùng mình đêm nay nha? 🎆💖</h1>
+
+<div id="message"></div>
+
+<div class="buttons">
+    <button id="yesBtn" onclick="goYes()">Có 💕</button>
+    <button id="noBtn" onclick="handleNo()">Không 😢</button>
+</div>
+
+<script>
+let yesSize = 20;
+let noClickCount = 0;
+
+const messages = [
+    "Thôi màaa 🥺",
+    "Mình buồn đó 😢",
+    "Suy nghĩ lại đi mà 😭",
+    "Cho mình cơ hội đi 🥰",
+    "Bấm Có đi màaaa 💕",
+    "Đừng nhẫn tâm vậy chứ 😩"
+];
+
+function handleNo() {
+    // Hiện nội dung khác
+    document.getElementById("message").innerText =
+        messages[noClickCount % messages.length];
+
+    noClickCount++;
+
+    // Tăng kích thước nút Có
+    yesSize += 10;
+    document.getElementById("yesBtn").style.fontSize = yesSize + "px";
+    document.getElementById("yesBtn").style.padding =
+        (yesSize / 2) + "px " + yesSize + "px";
+}
+
+function goYes() {
+    window.location.href = "yes_page.html";
+}
+</script>
+
+</body>
+</html>
